@@ -4,7 +4,11 @@ const { getSecret, handleCors } = require('../core');
 
 const TOMORROW_LOCATION = '41.48,-81.82';
 const TOMORROW_TIMESTEPS = '1m';
-const TOMORROW_FIELDS = ['precipitationIntensity', 'precipitationProbability'];
+const TOMORROW_FIELDS = [
+  'precipitationIntensity',
+  'precipitationProbability',
+  'precipitationType',
+];
 const TOMORROW_CACHE_TTL_MS = 4 * 60 * 1000;
 const TOMORROW_CACHE_DOC = 'weatherCache/tomorrowMinutelyPrecipV1';
 const TOMORROW_SECRET = 'projects/358874041676/secrets/tomorrow-io-api-key/versions/latest';

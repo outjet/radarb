@@ -86,6 +86,8 @@
 
     alerts?.initFlightDelays?.('KCLE');
     setInterval(() => alerts?.checkFlightDelays?.('KCLE'), 15 * 60 * 1000);
+    alerts?.initPrecipAlerts?.();
+    setInterval(() => alerts?.checkPrecipAlert?.(), 3 * 60 * 1000);
 
     // Ambient weather + refresh timer
     time?.initRefreshTimer?.();

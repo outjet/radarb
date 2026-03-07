@@ -9,6 +9,8 @@ window.RADARB_CONFIG = Object.freeze({
     incidentsUrl: 'https://us-central1-radarb.cloudfunctions.net/getOhgoIncidentsv1',
     closingsUrl: 'https://us-central1-radarb.cloudfunctions.net/getSchoolClosingsv1',
     flightDelaysUrl: 'https://us-central1-radarb.cloudfunctions.net/getFlightDelaysv2',
+    tomorrowMinutelyPrecipUrl:
+      'https://us-central1-radarb.cloudfunctions.net/getTomorrowMinutelyPrecipv1',
     dwmlUrl: 'https://us-central1-radarb.cloudfunctions.net/getDwmlForecastv1',
     ndfdSnowUrl: 'https://us-central1-radarb.cloudfunctions.net/getNdfdSnowv1',
     twilightUrl: 'https://us-central1-radarb.cloudfunctions.net/getTwilightTimesv1',

@@ -407,6 +407,33 @@ a:hover {
   text-align: center;
 }
 
+.precip-toast {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 1200;
+  max-width: min(320px, calc(100vw - 32px));
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(76, 201, 240, 0.45);
+  background: linear-gradient(135deg, rgba(14, 28, 38, 0.96), rgba(19, 56, 72, 0.92));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, -14px, 0);
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease;
+}
+
+.precip-toast.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 .alerts-container.is-active {
   display: grid;
 }
@@ -484,6 +511,16 @@ a:hover {
   background: rgba(255, 159, 28, 0.18);
   color: var(--text);
   border: 1px solid rgba(255, 159, 28, 0.4);
+}
+
+@media (max-width: 640px) {
+  .precip-toast {
+    top: auto;
+    right: 16px;
+    left: 16px;
+    bottom: 16px;
+    max-width: none;
+  }
 }
 
 .hazards-container {

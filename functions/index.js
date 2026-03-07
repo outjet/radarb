@@ -1,6 +1,10 @@
 const functions = require('firebase-functions');
 const { onSchedule } = require('firebase-functions/v2/scheduler');
 
+const tomorrowRuntime = {
+  serviceAccount: 'radarb-caller@radarb.iam.gserviceaccount.com',
+};
+
 const ohgo = require('./lib/handlers/ohgo');
 const closings = require('./lib/handlers/closings');
 const flight = require('./lib/handlers/flight');
@@ -21,10 +25,13 @@ exports.getCityNamev2 = functions.https.onRequest(flight.getCityNamev2);
 
 exports.getWeatherDatav2 = functions.https.onRequest(weather.getWeatherDatav2);
 exports.getAmbientWeatherDatav2 = functions.https.onRequest(weather.getAmbientWeatherDatav2);
-exports.getTomorrowMinutelyPrecipv1 = functions.https.onRequest(weather.getTomorrowMinutelyPrecipv1);
+exports.getTomorrowMinutelyPrecipv1 = functions
+  .runWith(tomorrowRuntime)
+  .https.onRequest(weather.getTomorrowMinutelyPrecipv1);
 exports.refreshTomorrowMinutelyCache = onSchedule(
   {
     schedule: '*/3 6-23 * * *',
+    serviceAccount: tomorrowRuntime.serviceAccount,
     timeZone: 'America/New_York',
   },
   weather.refreshTomorrowMinutelyCache

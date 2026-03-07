@@ -60,11 +60,13 @@ Primary endpoints consumed by the dashboard (see `public/scripts/config.js`):
 
 Other functions exist but are currently unused by the UI:
 - `getWeatherDatav2` (OpenWeather One Call)
+- `getTomorrowMinutelyPrecipv1` (Tomorrow.io minutely precip cache)
 - `getGroundStopInfov2`, `getCityNamev2`
 
 ## Secrets & APIs
 Functions read secrets from Google Secret Manager:
 - `openweathermap` (OpenWeather)
+- `tomorrow-io-api-key` (Tomorrow.io)
 - `ambient-weather-application-key`, `ambient-weather-api-key`
 - `ohgo-api`
 - `aeroapi`
@@ -104,6 +106,7 @@ RadarB uses layered caching to keep the dashboard fast without losing freshness.
      - `getTwilightTimesv1`: **6 hours**
      - `getOhgoIncidentsv1`: **5 min** (per map bounds)
      - `getSchoolClosingsv1`: **6 hours**
+     - `getTomorrowMinutelyPrecipv1`: **4 min** (shared Firestore cache, prewarmed every 3 min)
 
 2) **Client‑side (localStorage)**
    - `forecastData`: JSON snapshot for the 5‑day strip (used immediately on load)
@@ -135,6 +138,16 @@ RadarB extends snow accumulation beyond the NDFD/DWML window using a scheduled G
 - Schedule: every 4 hours **6:30–22:30 ET** during **Nov–May**
 
 The frontend blends NDFD/DWML accumulation first, then appends the GFS tail.
+
+## Tomorrow.io minutely precip cache
+RadarB can proxy a shared Tomorrow.io minutely precipitation forecast for `41.48,-81.82` using:
+
+- Endpoint: `getTomorrowMinutelyPrecipv1`
+- Upstream fields: `precipitationIntensity`, `precipitationProbability`
+- Cache store: Firestore document `weatherCache/tomorrowMinutelyPrecipV1`
+- Refresh cadence: every 3 minutes from **6:00 AM ET** through **11:57 PM ET** (`*/3 6-23 * * *`)
+
+The endpoint serves the cached payload first and only refetches Tomorrow.io when the cache is missing or older than 4 minutes.
 
 ## TODO
 - Add DWML hazard time‑layout parsing to display effective windows.

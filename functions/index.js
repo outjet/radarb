@@ -20,6 +20,11 @@ exports.getCityNamev2 = functions.https.onRequest(flight.getCityNamev2);
 
 exports.getWeatherDatav2 = functions.https.onRequest(weather.getWeatherDatav2);
 exports.getAmbientWeatherDatav2 = functions.https.onRequest(weather.getAmbientWeatherDatav2);
+exports.getTomorrowMinutelyPrecipv1 = functions.https.onRequest(weather.getTomorrowMinutelyPrecipv1);
+exports.refreshTomorrowMinutelyCache = functions.pubsub
+  .schedule('*/3 6-23 * * *')
+  .timeZone('America/New_York')
+  .onRun(weather.refreshTomorrowMinutelyCache);
 
 exports.getNdfdSnowv1 = functions.https.onRequest(dwml.getNdfdSnowv1);
 exports.getDwmlForecastv1 = functions.https.onRequest(dwml.getDwmlForecastv1);

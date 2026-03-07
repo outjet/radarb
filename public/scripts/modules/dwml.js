@@ -248,17 +248,41 @@
         Object.keys(series).forEach((key) => series[key].push(null));
         continue;
       }
-      const valueNode = conditionNode.querySelector('value');
-      if (!valueNode) {
+
+      const valueNodes = Array.from(conditionNode.querySelectorAll('value'));
+      if (!valueNodes.length) {
         Object.keys(series).forEach((key) => series[key].push(null));
         continue;
       }
 
-      const coverage = (valueNode.getAttribute('coverage') || '').toLowerCase();
-      const weatherType = (valueNode.getAttribute('weather-type') || '').toLowerCase();
-      const coverageScore = coverageToScore(coverage);
+      // Some additive entries omit coverage. Use the first non-empty coverage in the period.
+      const fallbackCoverage =
+        valueNodes
+          .map((node) => (node.getAttribute('coverage') || '').toLowerCase().trim())
+          .find((coverage) => coverage) || '';
+      const periodScores = {
+        snow: null,
+        rain: null,
+        thunder: null,
+        sleet: null,
+        'freezing rain': null,
+      };
+
+      valueNodes.forEach((valueNode) => {
+        const weatherType = (valueNode.getAttribute('weather-type') || '').toLowerCase();
+        const coverage = ((valueNode.getAttribute('coverage') || '').toLowerCase().trim() ||
+          fallbackCoverage);
+        const coverageScore = coverageToScore(coverage);
+
+        Object.keys(periodScores).forEach((key) => {
+          if (!weatherType.includes(key)) return;
+          const prev = periodScores[key];
+          periodScores[key] = prev === null ? coverageScore : Math.max(prev, coverageScore);
+        });
+      });
+
       Object.keys(series).forEach((key) => {
-        series[key].push(weatherType.includes(key) ? coverageScore : null);
+        series[key].push(periodScores[key]);
       });
     }
 

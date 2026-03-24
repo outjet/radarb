@@ -43,6 +43,8 @@
     alerts?.configure?.({ endpoints });
     closings?.configure?.({ endpoints });
     weather?.configure?.({ ambientWeatherUrl: endpoints.ambientWeatherUrl });
+    forecast?.configure?.({ weatherUrl: endpoints.weatherUrl });
+    forecast?.loadForecast?.(userLat, userLng);
 
     // Camera and sensor data
     window.addEventListener('loadCameraData', traffic?.handleCameraData || (() => {}));

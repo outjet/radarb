@@ -3,6 +3,7 @@ window.RADARB_CONFIG = Object.freeze({
   userLat: 41.48,
   userLng: -81.81,
   endpoints: Object.freeze({
+    weatherUrl: 'https://us-central1-radarb.cloudfunctions.net/getNwsForecastSummaryv1',
     ambientWeatherUrl: 'https://us-central1-radarb.cloudfunctions.net/getAmbientWeatherDatav2',
     cameraUrl: 'https://us-central1-radarb.cloudfunctions.net/getCameraDatav2',
     sensorUrl: 'https://us-central1-radarb.cloudfunctions.net/getSensorDatav2',

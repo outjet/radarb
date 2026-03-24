@@ -43,6 +43,7 @@
   function renderDwmlPayload(dwmlXmlText, snowResponse) {
     const parser = new DOMParser();
     const doc = parser.parseFromString(dwmlXmlText, 'application/xml');
+    forecast.setDwmlOverlayXml?.(dwmlXmlText);
 
     if (snowResponse && snowResponse.ok) {
       snowResponse
@@ -154,9 +155,6 @@
     if (cloudSeries) {
       sunTrack.setLatestCloudSeries(cloudSeries);
     }
-
-    forecast.renderDailyForecastFromDwml(dailyMax, dailyMin, iconSeries, tempSeries);
-
     renderDwmlHazards(hazards);
 
     const start = tempSeries.times[0];

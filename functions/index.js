@@ -24,6 +24,7 @@ exports.getGroundStopInfov2 = functions.https.onRequest(flight.getGroundStopInfo
 exports.getCityNamev2 = functions.https.onRequest(flight.getCityNamev2);
 
 exports.getWeatherDatav2 = functions.https.onRequest(weather.getWeatherDatav2);
+exports.getNwsForecastSummaryv1 = functions.https.onRequest(weather.getNwsForecastSummaryv1);
 exports.getAmbientWeatherDatav2 = functions.https.onRequest(weather.getAmbientWeatherDatav2);
 exports.getTomorrowMinutelyPrecipv1 = functions
   .runWith(tomorrowRuntime)

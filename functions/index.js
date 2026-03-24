@@ -1,5 +1,4 @@
 const functions = require('firebase-functions/v1');
-const { onSchedule } = require('firebase-functions/v2/scheduler');
 
 const tomorrowRuntime = {
   serviceAccount: 'radarb-caller@radarb.iam.gserviceaccount.com',
@@ -29,14 +28,11 @@ exports.getAmbientWeatherDatav2 = functions.https.onRequest(weather.getAmbientWe
 exports.getTomorrowMinutelyPrecipv1 = functions
   .runWith(tomorrowRuntime)
   .https.onRequest(weather.getTomorrowMinutelyPrecipv1);
-exports.refreshTomorrowMinutelyCache = onSchedule(
-  {
-    schedule: '*/3 6-23 * * *',
-    serviceAccount: tomorrowRuntime.serviceAccount,
-    timeZone: 'America/New_York',
-  },
-  weather.refreshTomorrowMinutelyCache
-);
+exports.refreshTomorrowMinutelyCache = functions
+  .runWith(tomorrowRuntime)
+  .pubsub.schedule('*/3 6-23 * * *')
+  .timeZone('America/New_York')
+  .onRun(weather.refreshTomorrowMinutelyCache);
 
 exports.getNdfdSnowv1 = functions.https.onRequest(dwml.getNdfdSnowv1);
 exports.getDwmlForecastv1 = functions.https.onRequest(dwml.getDwmlForecastv1);

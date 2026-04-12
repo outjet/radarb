@@ -376,14 +376,13 @@
           if (!isDaylightSample(sampleTime)) continue;
 
           const cloudCover = clampPercent(values[i]);
-          const sunnyPercent = Math.max(0, 100 - cloudCover);
+          const t = Math.pow((100 - cloudCover) / 100, 1.10);
           const left = i > 0 ? xScale.getPixelForValue(i - 0.5) : area.left;
           const right = i < values.length - 1 ? xScale.getPixelForValue(i + 0.5) : area.right;
           const width = Math.max(2, right - left);
-          const hue =
-            sunnyPercent >= 50 ? 'rgba(72, 184, 255, 0.18)' : 'rgba(126, 138, 150, 0.18)';
-          const fade =
-            sunnyPercent >= 50 ? 'rgba(18, 104, 214, 0.04)' : 'rgba(74, 82, 92, 0.05)';
+          const hue  = lerpRgba(126, 138, 150, 0.18,  72, 184, 255, 0.33, t);
+          const fade = lerpRgba( 74,  82,  92, 0.05,  18, 104, 214, 0.07, t);
+          const stroke = lerpRgba(171, 178, 186, 0.42, 117, 215, 255, 0.54, t);
 
           const fill = ctx.createLinearGradient(0, top, 0, top + height);
           fill.addColorStop(0, hue);
@@ -391,8 +390,7 @@
           ctx.fillStyle = fill;
           ctx.fillRect(left, top, width, height);
 
-          ctx.strokeStyle =
-            sunnyPercent >= 50 ? 'rgba(117, 215, 255, 0.55)' : 'rgba(171, 178, 186, 0.42)';
+          ctx.strokeStyle = stroke;
           ctx.lineWidth = 1;
 
           for (let x = left - height; x < right + height; x += 6) {
@@ -683,6 +681,14 @@
     const percent = Number(value);
     if (!Number.isFinite(percent)) return 0;
     return Math.max(0, Math.min(100, percent));
+  }
+
+  function lerpRgba(r1, g1, b1, a1, r2, g2, b2, a2, t) {
+    const r = Math.round(r1 + (r2 - r1) * t);
+    const g = Math.round(g1 + (g2 - g1) * t);
+    const b = Math.round(b1 + (b2 - b1) * t);
+    const a = (a1 + (a2 - a1) * t).toFixed(3);
+    return `rgba(${r},${g},${b},${a})`;
   }
 
   function isDaylightSample(sampleTime) {
